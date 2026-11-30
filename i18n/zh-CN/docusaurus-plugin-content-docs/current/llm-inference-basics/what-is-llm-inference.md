@@ -13,7 +13,7 @@ import RequestLifecycle from '@site/src/components/RequestLifecycle';
 # 什么是 LLM 推理？
 
 LLM 推理（inference）是指用训练好的 LLM（如 GPT-5、GLM-5 和
-DeepSeek-V3.2），根据用户输入生成有意义的输出。用户输入通常是用自然语言写成的[提示词](/model-interaction/prompt-engineering/)。推理过程中，模型用自身的海量参数处理提示词，生成文本、代码片段、摘要、翻译等响应。
+DeepSeek-V3.2），根据用户输入生成有意义的输出。用户输入通常是自然语言[提示词](/model-interaction/prompt-engineering/)。推理过程中，模型用自身的海量参数处理提示词，生成文本、代码片段、摘要、翻译等响应。
 
 本质上，推理就是 LLM 真正“投入工作”的时刻。下面是一些实际例子：
 
@@ -46,7 +46,7 @@ framework）这两个说法常常混用，区分得不太严格。
 
 - **推理服务器**通常强调的是运行时组件，负责接收请求、运行模型并返回结果。
 - **推理框架**往往突出的是范围更广的工具集或库，提供
-  API、优化和集成，让模型能高效地对外提供服务。
+  API、优化和集成，以便高效地提供模型服务。
 
 主流的[推理框架](/getting-started/choosing-the-right-inference-framework/)包括
 vLLM、SGLang、MAX 和 TensorRT LLM。它们的设计目标是尽可能提高 GPU 效率，同时让
@@ -58,7 +58,7 @@ LLM 更容易大规模部署。
 
 日常交流中，这两个词常常混用，因为现代框架两件事都做。vLLM、SGLang、MAX 和
 TensorRT LLM 这类工具不仅能高效运行推理，还负责管理请求、对外提供
-API。所以，“推理框架”和“服务框架”（serving framework）往往指的是同一类系统。
+API。所以，“推理框架”和“服务框架”（serving framework）往往指的是同一批系统。
 
 但严格来说，两者并不相同。一旦你开始设计基础设施，这个区别就很重要了。
 
@@ -106,8 +106,8 @@ OpenAI、Anthropic 等提供的 Serverless（无服务器）API
 
 但关键在于：**走得越远，推理就越重要**。
 
-随着应用规模扩大，你迟早会遇到 Serverless API
-无法完全解决的限制，比如成本、延迟、定制化或合规。到那时，团队就会开始考虑混合方案或自托管（self-hosted）方案。
+随着应用规模扩大，你迟早会在成本、延迟、定制化或合规等方面遇到 Serverless API
+无法完全解决的问题。到那时，团队就会开始考虑混合方案或自托管（self-hosted）方案。
 
 尽早理解 LLM
 推理（比如[批处理](/inference-optimization/static-dynamic-continuous-batching/)、[缓存](/inference-optimization/prefix-caching/)、[量化](/model-preparation/llm-quantization/)和[路由](/inference-optimization/inference-routing/)），会给你带来明显的优势。它能帮你评估不同模型服务商和[推理框架](/getting-started/choosing-the-right-inference-framework/)的功能，这样你就能选得更明智、少踩坑，构建出扩展性更强的系统。
@@ -115,7 +115,7 @@ OpenAI、Anthropic 等提供的 Serverless（无服务器）API
 - **如果你是开发者或工程师**：在现代 AI 应用开发中，推理正变得和数据库、API
   一样基础。了解它的工作原理，能帮你设计出更快、更便宜、更可靠的系统。推理实现得不好，可能导致响应慢、算力成本高、用户体验差。
 - **如果你是技术负责人**：推理效率直接影响利润。一套优化不佳的方案，耗费的 GPU
-  时长可能是优化得当时的 10
+  小时数可能是优化得当时的 10
   倍，性能却更差。理解推理能帮你评估供应商、决定自研还是外购，并为团队设定切合实际的性能目标。
 - **如果你只是对 AI 感兴趣**：推理正是见证奇迹的环节。了解它的工作原理，能帮你分清
   AI 的炒作与现实，让你成为更明智的消费者，在 AI 相关讨论中也能言之有物。
