@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 300" width="850" height="300">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600&amp;display=swap');
+  </style>
+  <text x="28" y="18" font-family="Roboto Mono, Courier, monospace" font-size="13" fill="#020c13" text-anchor="start" font-weight="600" dominant-baseline="middle">Original KV cache: S = 16</text>
+  <rect x="28" y="32" width="44" height="30" rx="5" fill="#f2f3f3" stroke="#d4dae4" stroke-width="1.5"/>
+  <rect x="78" y="32" width="44" height="30" rx="5" fill="#f2f3f3" stroke="#d4dae4" stroke-width="1.5"/>
+  <rect x="128" y="32" width="44" height="30" rx="5" fill="#f2f3f3" stroke="#d4dae4" stroke-width="1.5"/>
+  <rect x="178" y="32" width="44" height="30" rx="5" fill="#f2f3f3" stroke="#d4dae4" stroke-width="1.5"/>
+  <rect x="228" y="32" width="44" height="30" rx="5" fill="#f2f3f3" stroke="#d4dae4" stroke-width="1.5"/>
+  <rect x="278" y="32" width="44" height="30" rx="5" fill="#f2f3f3" stroke="#d4dae4" stroke-width="1.5"/>
+  <rect x="328" y="32" width="44" height="30" rx="5" fill="#f2f3f3" stroke="#d4dae4" stroke-width="1.5"/>
+  <rect x="378" y="32" width="44" height="30" rx="5" fill="#f2f3f3" stroke="#d4dae4" stroke-width="1.5"/>
+  <rect x="428" y="32" width="44" height="30" rx="5" fill="#f2f3f3" stroke="#d4dae4" stroke-width="1.5"/>
+  <rect x="478" y="32" width="44" height="30" rx="5" fill="#f2f3f3" stroke="#d4dae4" stroke-width="1.5"/>
+  <rect x="528" y="32" width="44" height="30" rx="5" fill="#f2f3f3" stroke="#d4dae4" stroke-width="1.5"/>
+  <rect x="578" y="32" width="44" height="30" rx="5" fill="#f2f3f3" stroke="#d4dae4" stroke-width="1.5"/>
+  <rect x="628" y="32" width="44" height="30" rx="5" fill="#f2f3f3" stroke="#d4dae4" stroke-width="1.5"/>
+  <rect x="678" y="32" width="44" height="30" rx="5" fill="#f2f3f3" stroke="#d4dae4" stroke-width="1.5"/>
+  <rect x="728" y="32" width="44" height="30" rx="5" fill="#f2f3f3" stroke="#d4dae4" stroke-width="1.5"/>
+  <rect x="778" y="32" width="44" height="30" rx="5" fill="#f2f3f3" stroke="#d4dae4" stroke-width="1.5"/>
+  <line x1="425.0" y1="70" x2="425.0" y2="86" stroke="#676d71" stroke-width="1.5"/>
+  <polygon points="420.0,85 430.0,85 425.0,92" fill="#676d71"/>
+  <text x="425.0" y="106" font-family="Roboto Mono, Courier, monospace" font-size="13" fill="#676d71" text-anchor="middle" font-weight="500" dominant-baseline="middle">Identify and evict less important tokens</text>
+  <rect x="28" y="122" width="44" height="30" rx="5" fill="#637bff" stroke="#637bff" stroke-width="1.5"/>
+  <rect x="78" y="122" width="44" height="30" rx="5" fill="#637bff" stroke="#637bff" stroke-width="1.5"/>
+  <rect x="128" y="122" width="44" height="30" rx="5" fill="#ffe2e2" stroke="#ff6666" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="178" y="122" width="44" height="30" rx="5" fill="#ffe2e2" stroke="#ff6666" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="228" y="122" width="44" height="30" rx="5" fill="#637bff" stroke="#637bff" stroke-width="1.5"/>
+  <rect x="278" y="122" width="44" height="30" rx="5" fill="#ffe2e2" stroke="#ff6666" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="328" y="122" width="44" height="30" rx="5" fill="#ffe2e2" stroke="#ff6666" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="378" y="122" width="44" height="30" rx="5" fill="#637bff" stroke="#637bff" stroke-width="1.5"/>
+  <rect x="428" y="122" width="44" height="30" rx="5" fill="#ffe2e2" stroke="#ff6666" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="478" y="122" width="44" height="30" rx="5" fill="#ffe2e2" stroke="#ff6666" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="528" y="122" width="44" height="30" rx="5" fill="#ffe2e2" stroke="#ff6666" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="578" y="122" width="44" height="30" rx="5" fill="#ffe2e2" stroke="#ff6666" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="628" y="122" width="44" height="30" rx="5" fill="#637bff" stroke="#637bff" stroke-width="1.5"/>
+  <rect x="678" y="122" width="44" height="30" rx="5" fill="#637bff" stroke="#637bff" stroke-width="1.5"/>
+  <rect x="728" y="122" width="44" height="30" rx="5" fill="#637bff" stroke="#637bff" stroke-width="1.5"/>
+  <rect x="778" y="122" width="44" height="30" rx="5" fill="#637bff" stroke="#637bff" stroke-width="1.5"/>
+  <line x1="425.0" y1="160" x2="425.0" y2="176" stroke="#676d71" stroke-width="1.5"/>
+  <polygon points="420.0,175 430.0,175 425.0,182" fill="#676d71"/>
+  <text x="28" y="198" font-family="Roboto Mono, Courier, monospace" font-size="13" fill="#020c13" text-anchor="start" font-weight="600" dominant-baseline="middle">Compressed KV cache: S = 8</text>
+  <rect x="28" y="212" width="44" height="30" rx="5" fill="#637bff" stroke="#637bff" stroke-width="1.5"/>
+  <rect x="78" y="212" width="44" height="30" rx="5" fill="#637bff" stroke="#637bff" stroke-width="1.5"/>
+  <rect x="128" y="212" width="44" height="30" rx="5" fill="#637bff" stroke="#637bff" stroke-width="1.5"/>
+  <rect x="178" y="212" width="44" height="30" rx="5" fill="#637bff" stroke="#637bff" stroke-width="1.5"/>
+  <rect x="228" y="212" width="44" height="30" rx="5" fill="#637bff" stroke="#637bff" stroke-width="1.5"/>
+  <rect x="278" y="212" width="44" height="30" rx="5" fill="#637bff" stroke="#637bff" stroke-width="1.5"/>
+  <rect x="328" y="212" width="44" height="30" rx="5" fill="#637bff" stroke="#637bff" stroke-width="1.5"/>
+  <rect x="378" y="212" width="44" height="30" rx="5" fill="#637bff" stroke="#637bff" stroke-width="1.5"/>
+  <rect x="28" y="264" width="16" height="16" rx="3" fill="#637bff" stroke="#637bff" stroke-width="1.5"/>
+  <text x="52" y="272" font-family="Roboto Mono, Courier, monospace" font-size="13" fill="#676d71" text-anchor="start" font-weight="400" dominant-baseline="middle">Kept</text>
+  <rect x="118" y="264" width="16" height="16" rx="3" fill="#ffe2e2" stroke="#ff6666" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="142" y="272" font-family="Roboto Mono, Courier, monospace" font-size="13" fill="#676d71" text-anchor="start" font-weight="400" dominant-baseline="middle">Evicted</text>
+</svg>

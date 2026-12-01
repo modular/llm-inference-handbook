@@ -1,0 +1,122 @@
+/* ── Container ── */
+
+.container {
+  border: 1px solid var(--Elements-Twilight-20-70);
+  border-radius: 4px;
+  margin-bottom: 1.5rem;
+}
+
+.header {
+  padding: 1.25rem 1.5rem;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  background: var(--Elements-Twilight-5-90);
+}
+
+.headerTitle {
+  font-size: 1.125rem;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  color: var(--Elements-Twilight-100-0);
+}
+
+.headerDesc {
+  font-size: 0.8125rem;
+  color: var(--Elements-Twilight-70-20);
+  margin-top: 0.25rem;
+}
+
+.body {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+/* ── Sliders ── */
+
+.control {
+  margin-bottom: 1rem;
+}
+
+.controlHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.25rem;
+}
+
+.label {
+  font-size: 0.8125rem;
+  color: var(--Elements-Twilight-70-20);
+}
+
+.value {
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--Elements-Twilight-100-0);
+}
+
+.slider {
+  width: 100%;
+  accent-color: var(--Elements-Neb-Ultra);
+}
+
+/* ── Token rows ── */
+
+.rows {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--Elements-Twilight-20-70);
+  margin-bottom: 1rem;
+}
+
+.rowLabel {
+  font-size: 0.8125rem;
+  color: var(--Elements-Twilight-70-20);
+  margin: 0.5rem 0 0.25rem;
+}
+
+.cells {
+  display: grid;
+  grid-template-columns: repeat(40, 1fr);
+  gap: 3px;
+}
+
+.cellFull,
+.cellWindow,
+.cellNone {
+  height: 22px;
+  border-radius: 3px;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.cellFull {
+  background: var(--Elements-Twilight-30-60);
+  border: 1px solid var(--Elements-Twilight-30-60);
+}
+
+.cellWindow {
+  background: var(--Elements-Neb-Ultra);
+  border: 1px solid var(--Elements-Neb-Ultra);
+}
+
+.cellNone {
+  border: 1px solid transparent;
+}
+
+/* ── Stats ── */
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.statValue {
+  font-size: 1.375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--Elements-Twilight-100-0);
+  margin-top: 0.25rem;
+}
+
+.stats > div:last-child .statValue {
+  color: var(--Elements-Neb-Ultra);
+}

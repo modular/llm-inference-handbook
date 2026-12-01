@@ -111,6 +111,11 @@ concepts directly:
   continue.
 - [KV Cache Memory Calculator](/inference-optimization/kv-cache-offloading/#how-to-calculate-the-kv-cache-size):
   Estimate how much memory the KV cache consumes.
+- [KV Head Sharing Visualizer](/inference-optimization/kv-cache-compression/#sharing-keys-and-values-across-heads-gqa-and-mqa):
+  See how MHA, GQA, and MQA share KV heads across query heads, and how much
+  KV cache memory each one needs.
+- [Sliding Window Attention Visualizer](/inference-optimization/kv-cache-compression/#sliding-window-attention):
+  See how a sliding window caps the KV cache as the sequence grows.
 - [GPU Execution and Memory Map](/kernel-optimization/gpu-architecture-fundamentals/):
   Visualize how threads, warps, SMs, and the GPU memory hierarchy fit together.
 - [Warp Divergence Visualizer](/kernel-optimization/gpu-architecture-fundamentals/threads-warps-blocks/#warps):
