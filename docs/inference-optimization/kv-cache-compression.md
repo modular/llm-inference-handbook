@@ -26,8 +26,8 @@ requests without adding hardware.
 The KV cache grows linearly with sequence length and batch size. For long
 conversations, it can take more GPU memory than the model weights.
 
-For a model with the same KV cache layout and precision in every attention layer,
-you can estimate the cache size using a simple formula:
+For a model with the same KV cache layout and precision in every attention
+layer, you can estimate the cache size using a simple formula:
 
 ```text
 KV cache size (GiB) = 2 × B × S × L × H × D × (Q / 8) / 1024³
