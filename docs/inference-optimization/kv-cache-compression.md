@@ -82,7 +82,7 @@ detail.
 ### Efficient attention architectures
 
 The biggest reductions come from how the model is built. These methods generally
-require a model designed or adapted for them; they are not simple runtime
+require a model designed or adapted for them; they aren't simple runtime
 settings. Still, they explain why models of similar size can need very
 different amounts of KV cache memory.
 
