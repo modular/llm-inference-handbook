@@ -63,9 +63,11 @@ resources for active workloads.
 When offloading the KV cache, it’s useful to understand how much memory it
 actually consumes.
 
-In transformer-based LLMs, each attention layer needs to store two vectors (a
-key and a value) for every token in the input sequence. Each layer contains
-multiple attention heads, and all heads typically have the same dimension.
+In transformer-based LLMs, each attention layer stores a key vector and a
+value vector for every KV head and cached token. All heads typically have the
+same dimension. Many models use grouped-query attention (GQA), where several
+attention heads share one KV head, so the number of KV heads is often much
+smaller than the number of attention heads.
 
 To estimate how much memory the KV cache consumes, use the following calculator:
 
@@ -75,9 +77,11 @@ To estimate how much memory the KV cache consumes, use the following calculator:
 You can often find the architecture details of an LLM in the `config.json` file
 of its Hugging Face repository, including the model architecture (e.g., a
 Transformer decoder), the number of layers, hidden size, number of attention
-heads, vocabulary size, and other architectural hyperparameters. If you already
-know the model’s dimension, you can simplify the formula by replacing `H × D`
-with it (Simplified Calculation above).
+heads, vocabulary size, and other architectural hyperparameters. When available,
+use `num_key_value_heads` for H, not `num_attention_heads`. For a model without
+GQA, `H × D` equals the hidden size, so you can enter that in the Simplified
+Calculation above. To see how techniques like GQA and quantization shrink each
+term, see [KV cache compression](/inference-optimization/kv-cache-compression/).
 :::
 
 ## When should you offload the KV cache for LLMs?

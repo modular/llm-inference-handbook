@@ -31,7 +31,7 @@ type StandardKVCacheData = {
   b: number; // Batch Size (B)
   s: number; // Sequence Length (S)
   l: number; // Number of Layers (L)
-  h: number; // Attention Heads (H)
+  h: number; // KV Heads (H)
   d: number; // Head Dimension (D)
   q: number; // Bit Precision (Q)
 };
@@ -41,7 +41,7 @@ type SimplifiedKVCacheData = {
   b: number; // Batch Size (B)
   s: number; // Sequence Length (S)
   l: number; // Number of Layers (L)
-  hxd: number; // Attention Heads (H) * Head Dimension (D)
+  hxd: number; // KV Heads (H) * Head Dimension (D)
   q: number; // Bit Precision (Q)
 };
 
@@ -122,7 +122,7 @@ function KVCacheCalculator() {
             <FormItem
               title="Sequence Length (S)"
               note="Common values: 1024, 2048, 4096, 8192"
-              description="Number of tokens per input"
+              description="Number of cached tokens per sequence"
             >
               <input
                 type="number"
@@ -151,8 +151,8 @@ function KVCacheCalculator() {
             {data.type === 'standard' ? (
               <>
                 <FormItem
-                  title="Attention Heads (H)"
-                  description="Number of attention heads per layer"
+                  title="KV Heads (H)"
+                  description="Number of key/value heads per layer (often num_key_value_heads in config.json)."
                 >
                   <input
                     type="number"
@@ -181,8 +181,8 @@ function KVCacheCalculator() {
               </>
             ) : (
               <FormItem
-                title="Model Dimension"
-                description="The hidden model dimension (H × D)"
+                title="KV Dimension (H × D)"
+                description="KV heads × head dimension."
               >
                 <input
                   type="number"
@@ -206,15 +206,15 @@ function KVCacheCalculator() {
                 }
               >
                 <option value={32}>FP32 (32-bit)</option>
-                <option value={16}>FP16 (16-bit)</option>
-                <option value={8}>INT8 (8-bit)</option>
-                <option value={4}>FP4 (4-bit)</option>
+                <option value={16}>BF16 or FP16 (16-bit)</option>
+                <option value={8}>FP8 or INT8 (8-bit)</option>
+                <option value={4}>FP4 (4-bit, before scale overhead)</option>
               </select>
             </FormItem>
           </div>
           <div className={styles.output}>
             <div className={styles.result}>
-              KV Cache Size: <span>{result} GB</span>
+              KV Cache Size: <span>{result} GiB</span>
             </div>
             <div className={styles.description}>
               This is the estimated memory required for storing the key and
@@ -225,23 +225,23 @@ function KVCacheCalculator() {
               {data.type === 'standard' ? (
                 <>
                   <div className={styles.code}>
-                    KV Cache Size (GB) = 2 × B × S × L × H × D × (Q / 8) /
+                    KV Cache Size (GiB) = 2 × B × S × L × H × D × (Q / 8) /
                     (1024^3)
                   </div>
                   <div className={styles.code}>
                     = 2 × {data.b} × {data.s} × {data.l} × {data.h} × {data.d} ×
-                    ({data.q} / 8) / (1024^3) = {result.toFixed(2)} GB
+                    ({data.q} / 8) / (1024^3) = {result.toFixed(2)} GiB
                   </div>
                 </>
               ) : (
                 <>
                   <div className={styles.code}>
-                    KV Cache Size (GB) = 2 × B × S × L × Model_Dim × (Q / 8) /
+                    KV Cache Size (GiB) = 2 × B × S × L × KV_Dim × (Q / 8) /
                     (1024^3)
                   </div>
                   <div className={styles.code}>
                     = 2 × {data.b} × {data.s} × {data.l} × {data.hxd} × (
-                    {data.q} / 8) / (1024^3) = {result.toFixed(2)} GB
+                    {data.q} / 8) / (1024^3) = {result.toFixed(2)} GiB
                   </div>
                 </>
               )}
