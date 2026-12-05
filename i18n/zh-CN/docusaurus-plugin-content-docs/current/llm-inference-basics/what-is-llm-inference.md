@@ -106,9 +106,9 @@ OpenAI、Anthropic 等提供的 Serverless（无服务器）API
 
 但随着应用的发展，**推理会越来越重要**。
 
-当业务发展到一定阶段，你迟早会在成本、延迟、定制化或合规性
-等方面遇到 Serverless API 无法完全解决的问题。到那时，团队就
-会开始考虑混合方案或自托管（self-hosted）方案。
+当业务发展到一定阶段，你迟早会在成本、延迟、定制化或合规性等方面遇到 Serverless
+API
+无法完全解决的问题。到那时，团队就会开始考虑混合方案或自托管（self-hosted）方案。
 
 尽早理解 LLM
 推理（比如[批处理](/inference-optimization/static-dynamic-continuous-batching/)、[缓存](/inference-optimization/prefix-caching/)、[量化](/model-preparation/llm-quantization/)和[路由](/inference-optimization/inference-routing/)），会给你带来明显的优势，有助于你评估不同模型服务商和[推理框架](/getting-started/choosing-the-right-inference-framework/)的功能，这样你就能选得更明智、少踩坑，构建出扩展性更强的系统。
