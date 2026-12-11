@@ -33,20 +33,20 @@ layer, you can estimate the cache size using a simple formula:
 KV cache size (GiB) = 2 × B × S × L × H × D × (Q / 8) / 1024³
 ```
 
-| Factor    | Meaning                                                    |
-|-----------|------------------------------------------------------------|
-| **2**     | One key and one value per token                            |
-| **B**     | Batch size, or concurrent sequences                        |
-| **S**     | Sequence length, or tokens kept in the cache               |
-| **L**     | Number of attention layers included in the estimate        |
-| **H**     | Number of KV heads per layer                               |
-| **D**     | Head dimension                                             |
-| **Q**     | Numerical precision in bits (e.g., 16 for BF16, 8 for FP8) |
-| **1024³** | Converts bytes to GiB                                      |
+| Factor  | Meaning                                                    |
+|---------|------------------------------------------------------------|
+| `2`     | One key and one value per token                            |
+| `B`     | Batch size, or concurrent sequences                        |
+| `S`     | Sequence length, or tokens kept in the cache               |
+| `L`     | Number of attention layers included in the estimate        |
+| `H`     | Number of KV heads per layer                               |
+| `D`     | Head dimension                                             |
+| `Q`     | Numerical precision in bits (e.g., 16 for BF16, 8 for FP8) |
+| `1024³` | Converts bytes to GiB                                      |
 
-For example, Llama 3.1 70B has 80 layers (L), 8 KV heads (H), and a head
-dimension (D) of 128. For one request (B = 1) of 128K tokens (S = 131,072) in
-BF16 (Q = 16), it needs about 40 GiB of KV cache:
+For example, Llama 3.1 70B has 80 layers (`L`), 8 KV heads (`H`), and a head
+dimension (`D`) of 128. For one request (`B = 1`) of 128K tokens
+(`S = 131,072`) in BF16 (`Q = 16`), it needs about 40 GiB of KV cache:
 
 ```text
 2 × 1 × 131,072 × 80 × 8 × 128 × (16 / 8) / 1024³ = 40 GiB
@@ -92,27 +92,27 @@ earlier tokens. The architectures below change what gets stored.
 
 #### Sharing keys and values across heads (GQA and MQA)
 
-**Shrinks:** H
+**Shrinks:** `H`
 
 In standard multi-head attention (MHA), every query head has its own key and
-value heads, so H equals the number of query heads. GQA and MQA reduce H by
+value heads, so `H` equals the number of query heads. GQA and MQA reduce `H` by
 letting multiple query heads share the same key and value heads:
 
 - [Grouped-query attention](https://arxiv.org/abs/2305.13245) (GQA) splits the
   query heads into groups, and each group shares one set of key and value
   heads.
 - [Multi-query attention](https://arxiv.org/abs/1911.02150) (MQA) has all query
-  heads share a single set of key and value heads, so H is 1.
+  heads share a single set of key and value heads, so `H` is 1.
 
 <KVHeadSharingVisualizer />
 
-Llama 3.1 70B uses GQA with 64 query heads and 8 KV heads, so its H is 8
+Llama 3.1 70B uses GQA with 64 query heads and 8 KV heads, so its `H` is 8
 instead of 64. Without GQA, the 128K-token request above would need about
 320 GiB instead of 40 GiB.
 
 #### Compressing each token's keys and values (MLA)
 
-**Shrinks:** 2 × H × D
+**Shrinks:** `2 × H × D`
 
 Multi-head latent attention (MLA), introduced in
 [DeepSeek-V2](https://arxiv.org/abs/2405.04434), works a bit like compressing a
@@ -122,7 +122,7 @@ them.
 
 Because of this, the standard KV cache formula above
 **doesn't directly apply to MLA**, which doesn't store two conventional tensors
-with H × D elements each. Instead, each layer stores one compressed latent
+with `H × D` elements each. Instead, each layer stores one compressed latent
 vector per token, plus a small vector that carries positional (RoPE)
 information. A more appropriate formula for its compressed cache is:
 
@@ -130,11 +130,11 @@ information. A more appropriate formula for its compressed cache is:
 MLA cache size (GiB) = B × S × L × (D_c + D_R) × (Q / 8) / 1024³
 ```
 
-D_c is the latent dimension (`kv_lora_rank` in `config.json`), and D_R is the
-positional dimension (`qk_rope_head_dim`). For example, DeepSeek-V3 uses
-D_c = 512 and D_R = 64, so it stores 576 values per token per layer, compared
-with 2,048 for Llama 3.1 70B, even though DeepSeek-V3 is nearly 10 times larger
-(671B vs. 70B parameters).
+`D_c` is the latent dimension (`kv_lora_rank` in `config.json`), and `D_R` is
+the positional dimension (`qk_rope_head_dim`). For example, DeepSeek-V3 uses
+`D_c = 512` and `D_R = 64`, so it stores 576 values per token per layer,
+compared with 2,048 for Llama 3.1 70B, even though DeepSeek-V3 is nearly 10
+times larger (671B vs. 70B parameters).
 
 MLA needs dedicated attention kernels, such as
 [FlashMLA](https://github.com/deepseek-ai/FlashMLA), to run efficiently. Check
@@ -147,7 +147,7 @@ token's keys and values.
 
 #### Sliding window attention
 
-**Shrinks:** S
+**Shrinks:** `S`
 
 Sliding window attention restricts each token to attending to a fixed window of
 recent tokens. In layers that use it, the KV cache grows until it reaches the
@@ -176,7 +176,7 @@ context.
 
 #### Sharing the cache across layers
 
-**Shrinks:** L
+**Shrinks:** `L`
 
 In a conventional Transformer architecture, each attention layer maintains its
 own KV cache. Cross-layer sharing allows multiple layers to reuse the same keys
@@ -194,7 +194,7 @@ caches is halved, even though the model still has the same number of layers.
 
 ### KV cache quantization
 
-**Shrinks:** Q
+**Shrinks:** `Q`
 
 By default, inference frameworks usually store the KV cache in the model's
 native precision, which is BF16 (16 bits per value) for most modern LLMs. KV
@@ -313,7 +313,7 @@ active development. Check the documentation for the version you're running.
 
 ### Token eviction
 
-**Shrinks:** S
+**Shrinks:** `S`
 
 Not every token in the context matters equally to the next prediction. Some
 compression methods identify which tokens are most useful and discard the KV
@@ -371,7 +371,7 @@ Few production frameworks support token eviction. If you want to experiment,
 
 ### Token merging
 
-**Shrinks:** S
+**Shrinks:** `S`
 
 Token merging folds the KV cache entries of certain tokens into similar
 tokens that stay in the cache, for example by taking a weighted average of
