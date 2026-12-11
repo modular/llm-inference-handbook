@@ -6,8 +6,6 @@ keywords:
     - Grouped-query attention, GQA, multi-query attention, MQA
     - Multi-head latent attention, MLA, sliding window attention
     - KV cache eviction, StreamingLLM, H2O, SnapKV, KIVI
-    - vLLM, SGLang
-    - Inference optimization, long-context inference
 ---
 
 import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'; import
