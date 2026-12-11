@@ -228,9 +228,9 @@ This KV caching mechanism significantly speeds up inference by avoiding
 redundant computation. However, it comes at the cost of increased memory
 consumption, since the cache grows with the length of the generated sequence. KV
 cache memory can become a serving bottleneck even when the model weights already
-fit on the GPU. Some inference systems reduce this pressure by compressing or
-quantizing the KV cache, while others move inactive cache blocks to cheaper
-memory through
+fit on the GPU. Some inference systems reduce this pressure through
+[KV cache compression](/inference-optimization/kv-cache-compression/), while
+others move inactive cache blocks to cheaper memory through
 [KV cache offloading](/inference-optimization/kv-cache-offloading/).
 
 A key metric to monitor for decode is Inter-Token Latency (ITL), the time

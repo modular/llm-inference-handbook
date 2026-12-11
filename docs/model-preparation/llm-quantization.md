@@ -56,7 +56,8 @@ A smaller weight footprint also leaves more GPU memory available for the
 [KV cache](/llm-inference-basics/how-does-llm-inference-work/#the-two-phases-of-llm-inference),
 larger batches, and more concurrent requests. Weight quantization does not
 reduce the KV cache size per token by itself. It requires quantizing the KV
-cache separately.
+cache separately. For more information, see
+[KV cache compression](/inference-optimization/kv-cache-compression/#kv-cache-quantization).
 
 This tradeoff between precision and size comes with **some drop in accuracy**.
 For many applications, the above benefits matter only if the generated output
@@ -110,7 +111,9 @@ performance too much.
   cache is generated during inference and is read repeatedly during decoding.
   The main challenge is preserving attention quality: the model still needs
   accurate key/query similarity scores after the key and value vectors are
-  stored in fewer bits.
+  stored in fewer bits. See
+  [KV cache quantization](/inference-optimization/kv-cache-compression/#kv-cache-quantization)
+  for formats and framework flags.
 
 ## Quantization vs. pruning
 
