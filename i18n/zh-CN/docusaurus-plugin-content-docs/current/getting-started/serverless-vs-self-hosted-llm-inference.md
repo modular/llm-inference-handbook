@@ -11,13 +11,13 @@ source_commit: 09db8c388237255eed5440fc5edec01ff8018b90
 
 # Serverless 与自托管 LLM 推理
 
-用 LLM 开发应用，基础设施通常有两大选择：通过托管 API 使用
-**Serverless**（无服务器）方案，或采用**自托管**（self-hosted）方案。这两种方案适合作为两端来对比，但实际的生产部署可以落在两者之间的任何位置。在易用性、定制能力、可扩展性和合规性上，两种方案各有取舍。
+用 LLM 开发应用时，基础设施通常有两种主要选择：通过托管 API 使用
+**Serverless**（无服务器）方案，或采用**自托管**（self-hosted）方案。这两种方案适合作为两端来对比，但实际的生产部署也可以介于两者之间。在易用性、定制能力、可扩展性和合规性上，两种方案各有取舍。
 
 ## Serverless LLM 推理 {#serverless-llm-inference}
 
 OpenAI、Anthropic 等托管 API 服务商提供的 Serverless
-推理（inference）服务，大大简化了应用开发。服务商负责管理底层的一切，你只需按用量付费，无需承担基础设施开销。
+推理服务，大大简化了应用开发。服务商负责管理底层的一切，你只需按用量付费，无需承担基础设施开销。
 
 这类服务背后不只有 GPT-5、Claude-Sonnet-4.5 等闭源模型（proprietary
 model）。Together AI、Fireworks 等平台也通过 Serverless 端点提供
@@ -47,17 +47,13 @@ cloud，VPC）或本地部署（on-prem）的服务器。模型如何部署和�
   LLM 能确保数据始终留在你自己的安全环境内。
 - **深度定制与优化**：选择自托管，你可以根据具体需求调整推理过程，例如：
   - 精细调整延迟和吞吐量之间的平衡。
-  - 实施[预填充-解码分离](/inference-optimization/prefill-decode-disaggregation/)（prefill-decode
-    disaggregation）、[前缀缓存](/inference-optimization/prefix-caching/)（prefix
-    caching）和[投机解码](/inference-optimization/speculative-decoding/)（speculative
-    decoding）等高级优化。
-  - 针对长上下文或[批处理](/inference-optimization/static-dynamic-continuous-batching/)（batch
-    processing）场景做优化。
-  - 强制使用约束解码（structured decoding），确保输出遵循严格的 Schema。
+  - 实施[预填充-解码分离](/inference-optimization/prefill-decode-disaggregation/)、[前缀缓存](/inference-optimization/prefix-caching/)和[投机解码](/inference-optimization/speculative-decoding/)等高级优化。
+  - 针对长上下文或[批处理](/inference-optimization/static-dynamic-continuous-batching/)场景做优化。
+  - 强制使用结构化解码（structured decoding），确保输出遵循严格的 Schema。
   - 用专有数据[微调模型](/model-preparation/llm-fine-tuning/)，取得竞争优势。
 - **性能可预期，系统可掌控**：自托管 LLM 时，系统的行为和性能完全由你掌控。外部
   API
-  速率限制或服务商突然调整政策，都可能影响应用的性能和可用性，而自托管不受这些因素左右。
+  的速率限制或服务商突然调整政策，都可能影响应用的性能和可用性，而自托管不受这些因素左右。
 
 ## 两种方案对比 {#comparison-summary}
 
@@ -75,7 +71,7 @@ cloud，VPC）或本地部署（on-prem）的服务器。模型如何部署和�
 ## 如何看待成本 {#how-to-think-about-costs}
 
 使用 Serverless API，token
-单价固定，总开支随用量线性增长。早期做原型时，这种计费方式没什么问题，但到了生产环境，用不了多久就会花费不菲。
+单价固定，总开支随用量线性增长。早期做原型时，这种计费方式没什么问题，但到了生产环境，成本很快就会升高。
 
 自托管的前期工作量和基础设施投入都更大。不过，随着规模扩大，每个 token
 的成本会显著下降，如果采用
@@ -104,7 +100,7 @@ offloading）等推理优化技术，降幅尤其明显。
 很适合用来快速起步。用它做原型很容易，入门门槛也低，你可以验证应用场景，不用操心基础设施。
 
 不过，方便也有代价。即便用的是 Serverless
-API，推理服务（serving）怎么做，仍要由你决定：选哪种端点，怎样把服务接入应用和数据系统，如何管理数据隐私边界，以及随着流量增长，该如何考量延迟和开支。
+API，推理服务（serving）怎么做，仍要由你决定：选哪种端点，怎样把服务接入应用和数据系统，如何管理数据隐私边界，以及流量增长时如何权衡延迟和开支。
 
 随着 AI 应用场景增多，你对性能、隐私和差异化的需求也在增长，Serverless
 的局限就很难忽视了。任何公司要做好 AI
@@ -139,7 +135,7 @@ GPU 服务器，还要考虑以下问题：
 - **冷启动慢**：启动 GPU 实例、拉取 LLM
   容器镜像、将模型权重载入显存都需要时间。要快速扩缩容、应对实时或突发工作负载，缩短启动时间至关重要。
 
-不过，你不必一切都从头做起。推理平台可以帮你降低这些成本、减少运维开销，从长远看，这样做可能更划算。
+不过，你不必一切都从头做起。推理平台可以帮你控制这些成本、减少运维开销，长期来看可能更划算。
 
 <ContactCallout>
 
