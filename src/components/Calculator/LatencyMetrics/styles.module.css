@@ -447,7 +447,37 @@
 }
 
 @media (max-width: 640px) {
+  .header,
+  .body {
+    padding: 1rem;
+  }
+
+  .section {
+    min-width: 0;
+    padding: 1rem;
+  }
+
+  .inputs,
+  .singleResults {
+    min-width: 0;
+  }
+
+  .sliderRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 4rem 1.75rem;
+  }
+
   .sliderLabel {
-    width: 6rem;
+    grid-column: 1 / -1;
+    width: auto;
+  }
+
+  .slider {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .formulaLine {
+    overflow-wrap: anywhere;
   }
 }
