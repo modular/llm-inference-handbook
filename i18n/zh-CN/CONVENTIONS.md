@@ -28,9 +28,10 @@ ID、图片路径、公式、`source_commit` 和翻译流程。
 - 一个概念只用一种译法，以文末的术语表为准。术语表按概念对应，不按词形：同一个英文词在不同语境里意思不同时，看说明栏，按上下文选译法。
 - 术语表没收录的普通词，按中文习惯翻译，不加括注。新的技术名、指标名和容易混淆的词，在
   PR 里提出译法和依据，协调人确认后加进术语表。
-- “括注”为“是”的术语，在每页正文第一次出现时写成“中文（English）”，例如“预填充（prefill）”。缩写写成“中文（全称，缩写）”，例如“首
+- “括注”为“是”的术语，在整本手册的正文里第一次出现时写成“中文（English）”，例如“预填充（prefill）”。缩写写成“中文（全称，缩写）”，例如“首
   token 延迟（time to first
   token，TTFT）”，即使原文这里只写了缩写；原文只写全称的，不补缩写。之后按原文写中文或缩写。
+- “第一次出现”按侧边栏顺序、以英文页为准：前面的页面用过的术语，后面不再括注，前面那页还没翻译也一样。保留英文的词加中文解释（如“Serverless（无服务器）”），也按这条处理。
 - 正文包括段落、列表、表格和图注；标题、front
   matter、代码和公式不算第一次出现。复合术语整体括注一次，例如“投机解码（speculative
   decoding）”，不再单独给“解码”括注。同一概念的全称、缩写和变体（如 KV cache、KV
@@ -135,7 +136,7 @@ ID、图片路径、公式、`source_commit` 和翻译流程。
 
 ## 术语表
 
-“括注”为“是”的词，在每页正文第一次出现时写成“中文（English）”；“否”表示不加英文括注。中文一栏写“保留英文”的，正文直接用英文；需要中文解释的，按说明栏在第一次出现时加。
+“括注”为“是”的词，在整本手册的正文里第一次出现时写成“中文（English）”；“否”表示不加英文括注。中文一栏写“保留英文”的，正文直接用英文；需要中文解释的，按说明栏在第一次出现时加。
 
 | English                              | 中文                  | 括注 | 说明                                                                                                                                                                                                                    |
 |--------------------------------------|-----------------------|------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -266,7 +267,7 @@ ID、图片路径、公式、`source_commit` 和翻译流程。
 | horizontal scaling                   | 水平扩缩容            | 否   | 指增减副本或节点；原文未说自动时不加“自动”                                                                                                                                                                              |
 | hybrid parallelism                   | 混合并行              | 是   |                                                                                                                                                                                                                         |
 | hyperparameter                       | 超参数                | 是   |                                                                                                                                                                                                                         |
-| inference                            | 推理                  | 是   | reasoning 也译“推理”。两者在同一页出现时，reasoning 第一次出现写“推理（reasoning）”                                                                                                                                     |
+| inference                            | 推理                  | 是   | reasoning 也译“推理”。两者在同一页出现时，reasoning 仍按页括注：在该页第一次出现写“推理（reasoning）”                                                                                                                   |
 | inference backend                    | 推理后端              | 是   | 在兼容 API 的语境里也可指实际接收请求、执行推理的服务                                                                                                                                                                   |
 | inference engine                     | 推理引擎              | 是   |                                                                                                                                                                                                                         |
 | inference framework                  | 推理框架              | 是   |                                                                                                                                                                                                                         |
@@ -282,7 +283,7 @@ ID、图片路径、公式、`source_commit` 和翻译流程。
 | inter-token latency (ITL)            | token 间延迟          | 是   | 和 TPOT 区分                                                                                                                                                                                                            |
 | interconnect                         | 互连                  | 否   | 硬件之间的连接写“互连”，不写“互联”                                                                                                                                                                                      |
 | intermediate representation (IR)     | 中间表示              | 是   | 编译器里的 IR 写“中间表示”；蒸馏中指模型各层的表示时可写“中间表示”或“中间层表示”，不加括注                                                                                                                              |
-| kernel                               | 保留英文              | 否   | 每页第一次出现写“kernel（GPU 核函数）”；kernel fusion 写“kernel 融合”                                                                                                                                                   |
+| kernel                               | 保留英文              | 否   | 第一次出现写“kernel（GPU 核函数）”；kernel fusion 写“kernel 融合”                                                                                                                                                       |
 | knowledge transfer                   | 知识迁移              | 否   | 蒸馏语境下也可用动词，如“教师模型向学生模型传授知识”                                                                                                                                                                    |
 | KV cache                             | KV 缓存               | 是   |                                                                                                                                                                                                                         |
 | KV cache block                       | KV 缓存块             | 是   | 指缓存分配、复用或传输的单位；和 CUDA 线程块区分                                                                                                                                                                        |
@@ -308,7 +309,7 @@ ID、图片路径、公式、`source_commit` 和翻译流程。
 | memory utilization                   | 显存使用比例          | 否   | 指引擎获准使用的显存份额；和衡量 GPU 忙闲的“GPU 利用率”区分                                                                                                                                                             |
 | memory-bound                         | 内存受限              | 是   | 指受内存带宽限制（在 GPU 上通常是显存带宽），和计算受限相对，不是容量不够                                                                                                                                               |
 | microbatch                           | 微批次                | 是   |                                                                                                                                                                                                                         |
-| mixture of experts (MoE)             | 混合专家模型          | 是   | 第一次出现之后写 MoE；activated parameters per token 写“每个 token 激活的参数量”，每页第一次出现时括注英文                                                                                                              |
+| mixture of experts (MoE)             | 混合专家模型          | 是   | 第一次出现之后写 MoE；activated parameters per token 写“每个 token 激活的参数量”，第一次出现时括注英文                                                                                                                  |
 | model card                           | 模型卡                | 是   |                                                                                                                                                                                                                         |
 | Model Context Protocol (MCP)         | 模型上下文协议        | 是   |                                                                                                                                                                                                                         |
 | model parallelism                    | 模型并行              | 是   |                                                                                                                                                                                                                         |
@@ -386,13 +387,13 @@ ID、图片路径、公式、`source_commit` 和翻译流程。
 | scale to zero                        | 缩容到零              | 否   |                                                                                                                                                                                                                         |
 | scaling                              | 扩缩容                | 否   | 指增减实例，不用“弹性伸缩”；量化里的 scaling 写“缩放”。指模型容量时写“扩展模型规模”；成本随流量变化可写“随流量增长”，多卡性能可写“扩展性”                                                                               |
 | scheduling                           | 调度                  | 否   |                                                                                                                                                                                                                         |
-| schema                               | 保留英文              | 否   | 正文写 Schema；schema validation 写“Schema 校验”，schema enforcement 写“强制输出符合 Schema”，这两个复合术语每页第一次出现时括注英文                                                                                    |
+| schema                               | 保留英文              | 否   | 正文写 Schema；schema validation 写“Schema 校验”，schema enforcement 写“强制输出符合 Schema”，这两个复合术语第一次出现时括注英文                                                                                        |
 | self-attention                       | 自注意力              | 否   |                                                                                                                                                                                                                         |
 | self-hosted                          | 自托管                | 是   | 不用“私有化部署”                                                                                                                                                                                                        |
 | semantic caching                     | 语义缓存              | 是   | 命中时复用历史回答；前缀缓存复用相同前缀的中间状态                                                                                                                                                                      |
 | semantic search                      | 语义搜索              | 是   |                                                                                                                                                                                                                         |
 | sequence length                      | 序列长度              | 否   |                                                                                                                                                                                                                         |
-| serverless                           | 保留英文              | 否   | 每页第一次出现写“Serverless（无服务器）”                                                                                                                                                                                |
+| serverless                           | 保留英文              | 否   | 第一次出现写“Serverless（无服务器）”                                                                                                                                                                                    |
 | service-level agreement (SLA)        | 服务等级协议          | 是   |                                                                                                                                                                                                                         |
 | service-level objective (SLO)        | 服务等级目标          | 是   |                                                                                                                                                                                                                         |
 | serving                              | 服务                  | 是   | 和 inference 区分。表里单列的复合词按各自的条目译；其他复合词写“推理服务”，如 LLM serving 写“LLM 推理服务”。专门对比 inference 和 serving 的段落，serving 只写“服务”                                                    |
